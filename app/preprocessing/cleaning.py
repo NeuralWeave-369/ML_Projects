@@ -66,7 +66,7 @@ class DataCleaner:
             # ------------------
 
             categorical_cols = df.select_dtypes(
-                include=["object"]
+                include=["object","string"]
             ).columns
 
             for col in categorical_cols:
@@ -143,6 +143,11 @@ class DataCleaner:
         self,
         df: pd.DataFrame
     ) -> pd.DataFrame:
+        
+        if df.empty:
+            raise CleaningError(
+                "DataFramer is Empty"
+            )
 
         return (
             self.fit(df)
