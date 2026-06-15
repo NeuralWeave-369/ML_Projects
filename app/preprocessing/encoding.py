@@ -40,7 +40,7 @@ class CategoricalEncoder:
 
             self.categorical_columns = (
                 X_train
-                .select_dtypes(include=["object"])
+                .select_dtypes(include=["object","string"])
                 .columns
                 .tolist()
             )
